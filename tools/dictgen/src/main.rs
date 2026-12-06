@@ -416,10 +416,15 @@ fn package(path: Option<&Path>) -> Result<()> {
         root.join("tests/fixtures.json"),
         root.join("bindings/go/testdata/fixtures.json"),
     )?;
+    fs::copy(
+        root.join("tests/fixtures.json"),
+        root.join("bindings/python/tests/fixtures.json"),
+    )?;
     for target in [
         &dist,
         &root.join("bindings/ts"),
         &root.join("bindings/go"),
+        &root.join("bindings/python"),
         &root.join("crates/core"),
     ] {
         fs::copy(root.join("LICENSE"), target.join("LICENSE"))?;

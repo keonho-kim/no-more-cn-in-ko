@@ -4,6 +4,11 @@
 **/node_modules/
 **/dist/
 **/.cache/
+**/.venv/
+**/__pycache__/
+**/*.egg-info/
+**/.pytest_cache/
+**/build/
 
 # 테스트·브라우저·성능 측정 결과
 **/test-results/
@@ -19,6 +24,10 @@ coverage.out
 
 # 배포 아카이브와 압축 전 중간 산출물
 *.tgz
+*.whl
+*.py[cod]
+/bindings/python/python/no_more_cn_in_ko/*.so
+/bindings/python/python/no_more_cn_in_ko/*.pyd
 /bindings/ts/converter.wasm
 /data/report.json
 

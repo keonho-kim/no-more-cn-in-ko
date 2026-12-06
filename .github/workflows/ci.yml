@@ -1,5 +1,8 @@
 name: 검증
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -7,20 +10,23 @@ jobs:
     name: Rust · Go · 웹
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
           components: rustfmt, clippy
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: bindings/ts/package-lock.json
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: bindings/go/go.mod
           cache-dependency-path: bindings/go/go.sum
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
       - run: cargo fmt --all -- --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: sh scripts/test.sh
@@ -28,3 +34,55 @@ jobs:
         working-directory: bindings/ts
       - run: npm run test:browser
         working-directory: bindings/ts
+  python:
+    name: Python · ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            cargo-args: --sdist
+          - runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            cargo-args: --locked
+          - runner: macos-15-intel
+            target: x86_64-apple-darwin
+            cargo-args: --locked
+          - runner: macos-15
+            target: aarch64-apple-darwin
+            cargo-args: --locked
+          - runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            cargo-args: --locked
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: 배포용 wheel 빌드
+        uses: PyO3/maturin-action@v1.51.0
+        with:
+          maturin-version: '1.16.0'
+          target: ${{ matrix.target }}
+          manylinux: '2014'
+          # sdist는 maturin이 작업공간을 축소하므로 사본의 잠금 파일 정리가 필요합니다.
+          args: --release ${{ matrix.cargo-args }} --manifest-path bindings/python/Cargo.toml --out dist/python
+      - name: Python 3.14 설치와 변환 검증
+        run: |
+          python -m pip install --no-index --find-links dist/python no-more-cn-in-ko
+          python -m unittest discover -s bindings/python/tests -v
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.9'
+      - name: 같은 wheel의 Python 3.9 호환성 검증
+        run: |
+          python -m pip install --no-index --find-links dist/python no-more-cn-in-ko
+          python -m unittest discover -s bindings/python/tests -v
+      - name: 배포 파일 보관
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-${{ matrix.target }}
+          path: dist/python/*
+          if-no-files-found: error

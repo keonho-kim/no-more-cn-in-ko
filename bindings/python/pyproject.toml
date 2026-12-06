@@ -1,0 +1,29 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "no-more-cn-in-ko"
+dynamic = ["version"]
+description = "한국어 앱에 섞인 한자를 한국 한자음으로 변환하는 경량 라이브러리"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.txt"]
+dependencies = []
+keywords = ["hanja", "hangul", "korean", "transliteration", "llm"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Rust",
+  "Natural Language :: Korean",
+]
+
+[project.urls]
+"홈페이지" = "https://github.com/keonho-kim/no-more-cn-in-ko"
+"이슈" = "https://github.com/keonho-kim/no-more-cn-in-ko/issues"
+
+[tool.maturin]
+python-source = "python"
+module-name = "no_more_cn_in_ko._native"
+strip = true

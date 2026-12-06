@@ -1,0 +1,17 @@
+[package]
+name = "no-more-cn-in-ko-python"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "한국어 앱을 위한 한자음 변환 Python 바인딩"
+publish = false
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+no-more-cn-in-ko = { path = "../../crates/core" }
+pyo3 = { version = "=0.30.1", features = ["abi3-py39"] }

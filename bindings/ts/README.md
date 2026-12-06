@@ -12,8 +12,9 @@ const text = await hanja.convert('學校 学校 音乐 娱乐'); // 학교 학�
 로드하고 이후 재사용합니다. 동시 첫 호출은 한 번의 초기화를 공유하며, 로딩이 실패하면
 다음 호출에서 다시 시도합니다. 생성자·모드 선택·종료 함수는 없습니다.
 
-**npm 레지스트리 배포 준비 중입니다.** 현재는 저장소의 `bindings/ts`에서
-`npm ci && npm pack`을 실행하고, 앱에서 생성된 `.tgz`를 `npm install /경로/파일.tgz`로 설치합니다.
+```sh
+npm install no-more-cn-in-ko
+```
 
 Node.js는 내장 파일을 읽고 브라우저는 정적 WASM 파일을 가져옵니다. Vite는 파일 배포까지
 처리합니다. 직접 호스팅할 때는 `dist/`와 옆의 `converter.wasm.gz`를 함께 제공하세요.

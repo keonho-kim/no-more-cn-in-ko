@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/core", "crates/wasm", "tools/dictgen"]
+members = ["crates/core", "crates/wasm", "tools/dictgen", "bindings/python"]
 default-members = ["crates/core", "crates/wasm"]
 resolver = "2"
 
