@@ -15,11 +15,15 @@ CPython 3.9 이상을 지원합니다. 미등록 글자와 한글·영문·이�
 입력은 UTF-8 16 MiB까지이며, 고립된 서로게이트는 거부합니다.
 언어 설정 확인·한자 검사·스트리밍 조립은 앱에서 처리합니다.
 
-PyPI 배포 준비 중입니다. 현재는 저장소에서 다음과 같이 설치할 수 있습니다(Rust 필요).
+PyPI에서 설치합니다.
 
 ```sh
-python -m pip install 'git+https://github.com/keonho-kim/no-more-cn-in-ko.git#subdirectory=bindings/python'
+python -m pip install no-more-cn-in-ko
 ```
+
+Windows x64, macOS Intel·Apple Silicon, Linux(glibc 2.17 이상) x64·ARM64용 wheel을
+제공합니다. 해당 환경에서는 Rust 없이 설치할 수 있으며, 다른 환경에서 소스 빌드할 때는
+Rust가 필요합니다.
 
 개발 환경에서는 이 디렉터리에서 가상 환경을 만든 뒤 실행합니다.
 
