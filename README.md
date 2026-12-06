@@ -9,6 +9,7 @@ Rust로 만들고, Go · Node.js · 웹 · Python에서 사용합니다.
 
 <p>
   <a href="https://github.com/keonho-kim/no-more-cn-in-ko/actions/workflows/ci.yml"><img src="https://github.com/keonho-kim/no-more-cn-in-ko/actions/workflows/ci.yml/badge.svg" alt="자동 검증 상태"></a>
+  <a href="https://www.npmjs.com/package/no-more-cn-in-ko"><img src="https://img.shields.io/npm/v/no-more-cn-in-ko?logo=npm&label=npm" alt="npm 버전"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/라이선스-MIT-16886b" alt="MIT 라이선스"></a>
   <a href="https://pkg.go.dev/github.com/keonho-kim/no-more-cn-in-ko/bindings/go"><img src="https://img.shields.io/badge/Go-참조_문서-007d9c?logo=go&logoColor=white" alt="Go 참조 문서"></a>
   <img src="https://img.shields.io/badge/WASM-gzip_547_KB-39424e?logo=webassembly&logoColor=white" alt="사전 포함 WASM gzip 약 547 KB">
@@ -44,7 +45,6 @@ go get github.com/keonho-kim/no-more-cn-in-ko/bindings/go@latest
 
 ### Node.js · 웹
 
-**npm 첫 배포는 게시 토큰의 권한 확인 중입니다.** 게시가 완료되면 다음 명령으로 설치합니다.
 Node.js 22 이상을 사용하며, WASM과 타입 선언은 패키지에 포함됩니다.
 
 ```sh
