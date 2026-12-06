@@ -1,0 +1,16 @@
+[package]
+name = "dictgen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+no-more-cn-in-ko = { path = "../../crates/core", default-features = false }
+yada.workspace = true
+ureq = { version = "3.6", default-features = false, features = ["rustls"] }
+zip = { version = "9.9", default-features = false, features = ["deflate"] }
+sha2 = "0.11"
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

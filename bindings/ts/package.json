@@ -1,0 +1,42 @@
+{
+  "name": "no-more-cn-in-ko",
+  "version": "0.1.0",
+  "description": "한자를 한국 한자음으로 변환하는 경량 Rust/WASM 라이브러리",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keonho-kim/no-more-cn-in-ko.git",
+    "directory": "bindings/ts"
+  },
+  "homepage": "https://github.com/keonho-kim/no-more-cn-in-ko#readme",
+  "bugs": { "url": "https://github.com/keonho-kim/no-more-cn-in-ko/issues" },
+  "keywords": ["hanja", "hangul", "korean", "wasm", "transliteration", "llm"],
+  "publishConfig": { "access": "public" },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "node": "./dist/node.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "converter.wasm.gz",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:browser": "npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  }
+}

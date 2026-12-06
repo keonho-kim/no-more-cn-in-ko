@@ -1,0 +1,9 @@
+[
+  {"input":"大 行","output":"대 행"},
+  {"input":"學校 学校","output":"학교 학교"},
+  {"input":"音樂 音乐","output":"음악 음악"},
+  {"input":"娛樂 娱乐","output":"오락 오락"},
+  {"input":"大韓民國","output":"대한민국"},
+  {"input":"한국어 English 😀 123\u0000","output":"한국어 English 😀 123\u0000"},
+  {"input":"","output":""}
+]

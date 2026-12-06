@@ -1,0 +1,25 @@
+[package]
+name = "no-more-cn-in-ko"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "한자를 한국 한자음으로 변환하는 경량 라이브러리"
+repository.workspace = true
+readme = "README.md"
+include = ["src/**", "data/**", "examples/**", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.txt"]
+
+[features]
+default = ["bundled"]
+bundled = []
+
+[dependencies]
+yada.workspace = true
+
+[dev-dependencies]
+proptest = "1.12"
+criterion = { version = "0.8", default-features = false }
+
+[[bench]]
+name = "convert"
+harness = false

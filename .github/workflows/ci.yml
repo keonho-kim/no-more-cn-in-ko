@@ -1,0 +1,30 @@
+name: 검증
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Rust · Go · 웹
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: bindings/ts/package-lock.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: bindings/go/go.mod
+          cache-dependency-path: bindings/go/go.sum
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: sh scripts/test.sh
+      - run: npx playwright install --with-deps chromium
+        working-directory: bindings/ts
+      - run: npm run test:browser
+        working-directory: bindings/ts

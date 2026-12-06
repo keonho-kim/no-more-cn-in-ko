@@ -1,0 +1,18 @@
+{
+  "hanja.txt": {
+    "url": "https://raw.githubusercontent.com/libhangul/libhangul/7aa71a1477093f8e26598e702bb74a08d880bf51/data/hanja/hanja.txt",
+    "sha256": "b1004034589f1357daaea3534a6136f6b5ef825afa8779886b20f0b7908bbe3b"
+  },
+  "Unihan.zip": {
+    "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+    "sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e"
+  },
+  "STCharacters.txt": {
+    "url": "https://raw.githubusercontent.com/BYVoid/OpenCC/7bc8099c7deee2b719d5ad0a4d2b60a66a50a003/data/dictionary/STCharacters.txt",
+    "sha256": "a0ca1601c70648cf48b33c3c6210ccbecc5c7eead4b4c3daf76587ba2c03582b"
+  },
+  "TSCharacters.txt": {
+    "url": "https://raw.githubusercontent.com/BYVoid/OpenCC/7bc8099c7deee2b719d5ad0a4d2b60a66a50a003/data/dictionary/TSCharacters.txt",
+    "sha256": "9ff46a7d30e5765375eb13d33f2b03a34d298913caf2b120380679f33ae1642d"
+  }
+}

@@ -1,0 +1,45 @@
+# 빌드 결과와 의존성 캐시
+/target/
+/dist/
+**/node_modules/
+**/dist/
+**/.cache/
+
+# 테스트·브라우저·성능 측정 결과
+**/test-results/
+**/playwright-report/
+**/blob-report/
+**/coverage/
+coverage.out
+*.profraw
+*.profdata
+*.lcov
+*.test
+*.log
+
+# 배포 아카이브와 압축 전 중간 산출물
+*.tgz
+/bindings/ts/converter.wasm
+/data/report.json
+
+# 로컬 환경 설정과 인증 정보
+.env
+.env.*
+!.env.example
+!.env.*.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 편집기와 운영체제 임시 파일
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# converter.wasm.gz와 crates/core/data/dictionary.bin은 실행에 필요하므로 추적합니다.

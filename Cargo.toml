@@ -1,0 +1,24 @@
+[workspace]
+members = ["crates/core", "crates/wasm", "tools/dictgen"]
+default-members = ["crates/core", "crates/wasm"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/keonho-kim/no-more-cn-in-ko"
+
+[workspace.dependencies]
+yada = "=0.7.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.bench]
+opt-level = 3
