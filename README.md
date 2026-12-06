@@ -10,6 +10,7 @@ Rust로 만들고, Go · Node.js · 웹 · Python에서 사용합니다.
 <p>
   <a href="https://github.com/keonho-kim/no-more-cn-in-ko/actions/workflows/ci.yml"><img src="https://github.com/keonho-kim/no-more-cn-in-ko/actions/workflows/ci.yml/badge.svg" alt="자동 검증 상태"></a>
   <a href="https://www.npmjs.com/package/no-more-cn-in-ko"><img src="https://img.shields.io/npm/v/no-more-cn-in-ko?logo=npm&label=npm" alt="npm 버전"></a>
+  <a href="https://pypi.org/project/no-more-cn-in-ko/"><img src="https://img.shields.io/pypi/v/no-more-cn-in-ko?logo=pypi&label=PyPI" alt="PyPI 버전"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/라이선스-MIT-16886b" alt="MIT 라이선스"></a>
   <a href="https://pkg.go.dev/github.com/keonho-kim/no-more-cn-in-ko/bindings/go"><img src="https://img.shields.io/badge/Go-참조_문서-007d9c?logo=go&logoColor=white" alt="Go 참조 문서"></a>
   <img src="https://img.shields.io/badge/WASM-gzip_547_KB-39424e?logo=webassembly&logoColor=white" alt="사전 포함 WASM gzip 약 547 KB">
@@ -53,16 +54,14 @@ npm install no-more-cn-in-ko
 
 ### Python
 
-CPython 3.9 이상을 지원합니다. **PyPI 배포 준비 중**이며, 현재는 Rust가 설치된 환경에서
-저장소를 통해 설치할 수 있습니다.
+CPython 3.9 이상을 지원합니다.
 
 ```sh
-python -m pip install 'git+https://github.com/keonho-kim/no-more-cn-in-ko.git#subdirectory=bindings/python'
+python -m pip install no-more-cn-in-ko
 ```
 
-Rust 없이 설치하려면 [검증 워크플로](https://github.com/keonho-kim/no-more-cn-in-ko/actions/workflows/ci.yml)의
-OS에 맞는 `python-*` 아티팩트에서 `.whl` 파일을 받아 `python -m pip install /경로/파일.whl`로 설치합니다.
-Windows x64, macOS Intel·Apple Silicon, Linux x64·ARM64용 wheel을 빌드합니다.
+Windows x64, macOS Intel·Apple Silicon, Linux(glibc 2.17 이상) x64·ARM64에서는
+wheel이 자동으로 선택되어 Rust 없이 설치됩니다. 다른 환경에서 소스 빌드할 때는 Rust가 필요합니다.
 Python은 같은 Rust 코어를 직접 호출하며, 런타임 Python 의존성은 없습니다.
 
 ## 사용법
@@ -175,6 +174,7 @@ python -m unittest discover -s bindings/python/tests -v
 
 PyPI 게시에는 별도의 `PYPI_API_TOKEN` 시크릿이 필요합니다. 등록 후 `PyPI 배포` 워크플로를
 수동 실행하면 전체 검증과 OS별 빌드를 마친 배포물을 PyPI에 게시합니다.
+PyPI 버전은 루트 `Cargo.toml`의 `workspace.package.version`에서 관리합니다.
 
 | 경로 | 역할 |
 |---|---|
